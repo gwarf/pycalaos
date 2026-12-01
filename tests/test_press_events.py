@@ -3,15 +3,27 @@
 from pycalaos.item.common import Event
 from pycalaos.item.io import (
     InputSwitchLongPress,
-    InputSwitchLongPressState as L,
     InputSwitchTriple,
+)
+from pycalaos.item.io import (
+    InputSwitchLongPressState as L,
+)
+from pycalaos.item.io import (
     InputSwitchTripleState as T,
 )
 
 
 def _item(cls):
-    data = {"id": "i", "gui_type": "x", "io_type": "input", "name": "n",
-            "type": "t", "var_type": "int", "visible": "true", "state": "0"}
+    data = {
+        "id": "i",
+        "gui_type": "x",
+        "io_type": "input",
+        "name": "n",
+        "type": "t",
+        "var_type": "int",
+        "visible": "true",
+        "state": "0",
+    }
     return cls(data, None, None)
 
 
