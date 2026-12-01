@@ -28,9 +28,22 @@ class InputSwitchLongPressState(Enum):
     LONG = 2
 
 
+def _press_from_event(item, state, none):
+    """Report every press, even one repeating the previous press.
+
+    A press is an event, not a state: two identical presses in a row must
+    both be reported, so the "unchanged state" check of Item does not apply.
+    """
+    item._state = item._translate(state)
+    return item._state != none
+
+
 class InputSwitchLongPress(Item):
     def _translate(self, state: str):
         return InputSwitchLongPressState(int(state))
+
+    def internal_from_event(self, state):
+        return _press_from_event(self, state, InputSwitchLongPressState.NONE)
 
 
 class InputSwitchTripleState(Enum):
@@ -43,6 +56,9 @@ class InputSwitchTripleState(Enum):
 class InputSwitchTriple(Item):
     def _translate(self, state: str):
         return InputSwitchTripleState(int(state))
+
+    def internal_from_event(self, state):
+        return _press_from_event(self, state, InputSwitchTripleState.NONE)
 
 
 class InputTemp(Item):
