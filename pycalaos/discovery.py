@@ -1,6 +1,7 @@
-import netifaces
 import socket
 import time
+
+import netifaces
 
 DISCOVER_UDP_PORT = 4545
 DISCOVER_MESSAGE = b"CALAOS_DISCOVER"
