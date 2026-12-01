@@ -1,13 +1,9 @@
 import logging
 
 import requests
-import urllib3
 
 from .item import new_item
 from .item.common import Event
-
-# Disable SSL warning because the Calaos certificate is probably self-signed
-urllib3.disable_warnings()
 
 _LOGGER = logging.getLogger(__name__)
 
