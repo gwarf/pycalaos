@@ -1,7 +1,7 @@
 import logging
 
-from .common import Default
 from . import io
+from .common import Default
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -29,6 +29,6 @@ types = {
 def new_item(data, room, conn):
     try:
         return types[data["type"]](data, room, conn)
-    except:
+    except Exception:
         _LOGGER.error(f"Unknown Calaos item type, using generic item for: {data}")
         return Default(data, room, conn)

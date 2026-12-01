@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 
-import json, time
+import json
+import time
 
-from pycalaos import discover, Client
+from pycalaos import Client, discover
 
 ip_address = discover(5)
 
 if ip_address == "":
-    ip_address = input(f"Please provide the Calaos server IP address: ")
+    ip_address = input("Please provide the Calaos server IP address: ")
 
 try:
     f = open(f"credentials-{ip_address}.json")
     credentials = json.load(f)
     username = credentials["username"]
     password = credentials["password"]
-except:
+except Exception:
     username = input(f"Please provide the username for {ip_address}: ")
     password = input(f"Please provide the password for {ip_address}: ")
 
@@ -22,7 +23,7 @@ except:
     json.dump({"username": username, "password": password}, f)
 
 print("Connecting...")
-client = Client("https://"+ip_address, username, password)
+client = Client("https://" + ip_address, username, password)
 print("Connected.", end="", flush=True)
 
 while True:

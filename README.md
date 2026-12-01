@@ -29,6 +29,7 @@ Initialize it with:
 
 ```python
 from pycalaos import Client
+
 client = Client(url, username, password)
 ```
 

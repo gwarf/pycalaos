@@ -260,7 +260,7 @@ class OutputShutterSmart(Item):
 
     def up(self, value=0):
         if value == 0:
-            self._send(f"up")
+            self._send("up")
             return
         else:
             if value < 1:
@@ -272,7 +272,7 @@ class OutputShutterSmart(Item):
 
     def down(self, value=0):
         if value == 0:
-            self._send(f"down")
+            self._send("down")
             return
         else:
             if value < 1:
@@ -283,7 +283,7 @@ class OutputShutterSmart(Item):
         self._update_state()
 
     def calibrate(self):
-        self._send(f"calibrate")
+        self._send("calibrate")
         self._update_state()
 
 

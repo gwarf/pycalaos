@@ -18,7 +18,7 @@ class Event:
         return f"{self._item.info} => {self._state}"
 
     def __eq__(self, other):
-        if other == None:
+        if other is None:
             return False
         return self._item == other.item and self._state == other.state
 

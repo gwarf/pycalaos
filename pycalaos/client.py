@@ -1,4 +1,5 @@
 import logging
+
 import requests
 import urllib3
 
@@ -9,6 +10,7 @@ from .item.common import Event
 urllib3.disable_warnings()
 
 _LOGGER = logging.getLogger(__name__)
+
 
 class Room:
     """A room in the Calaos configuration"""
@@ -167,7 +169,7 @@ class Client:
                     eventData = rawEvent["data"]
                     itemID = eventData["id"]
                     state = eventData["state"]
-                except:
+                except Exception:
                     _LOGGER.debug(f"Bogus event: {rawEvent}")
                     continue
 
