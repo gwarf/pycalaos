@@ -1,13 +1,9 @@
 import logging
 
 import requests
-import urllib3
 
 from .item import new_item
 from .item.common import Event
-
-# Disable SSL warning because the Calaos certificate is probably self-signed
-urllib3.disable_warnings()
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -57,22 +53,25 @@ class Room:
 
 
 class _Conn:
-    def __init__(self, uri, username, password):
+    def __init__(self, uri, username, password, verify):
         self._uri = f"{uri}/api.php"
         self._username = username
         self._password = password
+        self._verify = verify
 
     def send(self, request):
         request["cn_user"] = self._username
         request["cn_pass"] = self._password
-        response = requests.post(self._uri, verify=False, json=request)
+        response = requests.post(self._uri, verify=self._verify, json=request)
         return response.json()
 
 
 class Client:
     """A Calaos client"""
 
-    def __init__(self, uri: str, username: str, password: str):
+    def __init__(
+        self, uri: str, username: str, password: str, verify: bool | str = True
+    ):
         """Initialize the client and load the home configuration and state.
 
         Parameters:
@@ -84,8 +83,13 @@ class Client:
 
             password (str):
                 Password to connect to the Calaos server
+
+            verify (bool | str):
+                TLS certificate check, passed to requests: True (default),
+                False for a self-signed certificate, or a CA bundle path.
+                The credentials travel in every request body.
         """
-        self._conn = _Conn(uri, username, password)
+        self._conn = _Conn(uri, username, password, verify)
         self._polling_id = None
         self.reload_home()
 
