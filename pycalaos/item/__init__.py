@@ -14,6 +14,8 @@ types = {
     "InternalInt": io.InternalInt,
     "InternalString": io.InternalString,
     "Scenario": io.Scenario,
+    # Calaos v4 reports auto-scenarios with a lowercase type.
+    "scenario": io.Scenario,
     "WebInputAnalog": io.InputAnalog,
     "WebInputString": io.InputString,
     "WebInputTemp": io.InputTemp,

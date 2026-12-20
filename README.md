@@ -114,6 +114,7 @@ Mapping from Calaos IOs to pycalaos items is based on the Calaos type:
 | InternalInt     | io.InternalInt          |
 | InternalString  | io.InternalString       |
 | Scenario        | io.Scenario             |
+| scenario        | io.Scenario             |
 | **Wago**        |
 | WIDigitalBP     | io.InputSwitch          |
 | WIDigitalLong   | io.InputSwitchLongPress |
